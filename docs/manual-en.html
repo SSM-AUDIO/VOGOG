@@ -1,51 +1,46 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VOGOG — User Manual</title>
-<style>
-  :root { color-scheme: light dark; --ink:#1d2026; --muted:#5d6572; --line:#d9dce2; --accent:#2f6bd0; --panel:#eef3fb; --warn:#fff5e0; --warnline:#e0a030; --tip:#e6f4ec; --tipline:#3c9a63; --code:#eceef2; --bg:#fff; }
-  @media (prefers-color-scheme: dark) { :root { --ink:#e8eaee; --muted:#9aa0ac; --line:#343840; --accent:#6ea0ff; --panel:#23262b; --warn:#3a3020; --tip:#1d3328; --code:#2b2e34; --bg:#16181c; } }
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>VOGOG — User Manual</title><style>
+  :root { color-scheme: light dark; --ink:#1d2026; --muted:#5d6572; --line:#d9dce2; --accent:#6b46d9; --panel:#f4f1fb; --warn:#fff5e0; --warnline:#e0a030; --tip:#e9f8f0; --tipline:#2a9d63; --bg:#fff; --code:#eef0f4; }
+  @media (prefers-color-scheme: dark) { :root { --ink:#e8eaee; --muted:#9aa0ac; --line:#343840; --accent:#b07cff; --panel:#23262b; --warn:#3a3020; --tip:#1d3328; --bg:#15171a; --code:#262a31; } }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 "Segoe UI", system-ui, Arial, sans-serif; }
   header.top { background:#17191d; color:#fff; padding:28px 20px; text-align:center; }
   header.top h1 { margin:0; font-size:34px; letter-spacing:.03em; border:none; color:#fff; }
-  header.top .sub { color:#6ea0ff; font-size:18px; margin-top:4px; }
+  header.top .sub { color:#b07cff; font-size:18px; margin-top:4px; }
   header.top .ver { color:#9aa0ac; font-size:14px; margin-top:8px; }
   header.top a { color:#cfd2da; }
-  main { max-width:860px; margin:0 auto; padding:10px 20px 60px; }
+  main { max-width:900px; margin:0 auto; padding:10px 20px 60px; }
   h1 { font-size:26px; margin:46px 0 12px; padding-bottom:6px; border-bottom:2px solid var(--accent); }
   h2 { font-size:19px; margin:28px 0 8px; color:var(--accent); }
+  h3 { font-size:16px; margin:20px 0 4px; }
   p { margin:0 0 12px; } ul, ol { margin:0 0 14px; padding-left:24px; } li { margin-bottom:5px; }
-  code { font-family:Consolas, "Courier New", monospace; font-size:14px; background:var(--code); padding:1px 6px; border-radius:4px; }
-  table { border-collapse:collapse; width:100%; margin:8px 0 18px; font-size:15px; }
+  code, kbd { font-family:Consolas, "Courier New", monospace; font-size:14px; background:var(--code); padding:1px 6px; border-radius:4px; }
+  kbd { border:1px solid var(--line); }
+  table { border-collapse:collapse; width:100%; margin:8px 0 18px; font-size:15px; display:block; overflow-x:auto; }
   th, td { border:1px solid var(--line); padding:7px 10px; vertical-align:top; text-align:left; }
   th { background:var(--panel); font-weight:600; }
   .tip, .warn { padding:10px 14px; margin:14px 0; border-left:4px solid; border-radius:4px; }
   .tip { background:var(--tip); border-color:var(--tipline); } .warn { background:var(--warn); border-color:var(--warnline); }
-  figure { margin:16px 0; text-align:center; } figure img { max-width:100%; height:auto; border-radius:8px; border:1px solid var(--line); }
+  .tip b:first-child, .warn b:first-child { display:block; margin-bottom:2px; }
+  figure { margin:16px 0; text-align:center; } figure img { max-width:100%; border-radius:8px; border:1px solid var(--line); }
   figcaption { font-size:13px; color:var(--muted); margin-top:6px; }
-  nav.toc { background:var(--panel); border-radius:10px; padding:14px 22px; margin:20px 0; columns:2; column-gap:30px; } nav.toc a { color:inherit; text-decoration:none; display:block; padding:2px 0; }
+  nav.toc { background:var(--panel); border-radius:10px; padding:14px 22px; margin:20px 0; columns:2; column-gap:30px; } nav.toc a { color:inherit; text-decoration:none; display:block; padding:2px 0; } nav.toc a:hover { color:var(--accent); }
+  .steps { counter-reset:s; list-style:none; padding-left:0; } .steps li { counter-increment:s; position:relative; padding-left:38px; margin-bottom:10px; }
+  .steps li::before { content:counter(s); position:absolute; left:0; top:1px; width:26px; height:26px; border-radius:50%; background:var(--accent); color:#fff; font-weight:700; font-size:13px; text-align:center; line-height:26px; }
   footer { border-top:1px solid var(--line); margin-top:50px; padding-top:16px; color:var(--muted); font-size:14px; }
   @media (max-width:640px) { nav.toc { columns:1; } }
-</style>
-</head>
-<body>
-<header class="top">
-  <h1>VOGOG</h1>
-  <div class="sub">User Manual</div>
-  <div class="ver">Version 1.0.1 · free VST3 plugin · Windows 10/11 · macOS · <a href="manual-ru.html">Русская версия</a></div>
-</header>
-<main>
+</style></head><body><header class="top"><h1>VOGOG</h1><div class="sub">User Manual</div><div class="ver">VST3 · Windows · macOS · <a href="manual-ru.html">Русская версия</a> · <a href="download.html">Download</a> · <a href="https://www.youtube.com/@SSM-AUDIO">Video</a></div></header><main><nav class="toc"><a href="#section-1">Install</a>
+<a href="#section-2">Activate</a>
+<a href="#section-3">Use</a>
+<a href="#section-4">The gear menu</a>
+<a href="#section-5">If something is wrong</a></nav>
 
-<h1>Install</h1>
+<h1 id="section-1">Install</h1>
 <ol>
   <li>Close your DAW and run the installer. VOGOG is installed in the standard VST3 folder.</li>
   <li>Open your DAW and rescan plugins. VOGOG appears among the VST3 effects (SSM-Audio).</li>
 </ol>
 
-<h1>Activate</h1>
+<h1 id="section-2">Activate</h1>
 <ol>
   <li>Put VOGOG on a track. Until it is activated, the sound passes unchanged.</li>
   <li>Type your e-mail address and press <b>Activate</b>. This is done once per computer and needs the internet.</li>
@@ -53,7 +48,7 @@
 <figure><img src="images/gog_activation.png" alt="The activation panel" width="244"></figure>
 <div class="warn">If the panel appears again, press <b>Activate</b> once more. If it says that the version is too old, download the new one from the site.</div>
 
-<h1>Use</h1>
+<h1 id="section-3">Use</h1>
 <ol>
   <li>Put VOGOG first on a kick or bass track.</li>
   <li>Turn <b>frequency</b> until the rumble below the music is gone. The scale shows the real corner frequency in Hz.</li>
@@ -73,7 +68,7 @@
   <li>Drag the bottom right corner to resize the window.</li>
 </ul>
 
-<h1>The gear menu</h1>
+<h1 id="section-4">The gear menu</h1>
 <ul>
   <li><b>Manual</b>, <b>Video lessons</b>, <b>Website</b>, <b>Telegram</b> — links.</li>
   <li><b>Check for updates</b> — a red dot on the gear means a new version is available.</li>
@@ -83,7 +78,7 @@
   <li><b>About VOGOG</b> — version and credits.</li>
 </ul>
 
-<h1>If something is wrong</h1>
+<h1 id="section-5">If something is wrong</h1>
 <table>
   <tr><th>Problem</th><th>What to do</th></tr>
   <tr><td>Not in the plugin list</td><td>Rescan plugins in your DAW.</td></tr>
@@ -94,6 +89,4 @@
 </table>
 
 <footer>VOGOG 1.0.1 · © 2026 SSM-Audio · <a href="https://ssm-audio.github.io/Best-Trigger-3/privacy.html">Privacy policy</a> · VST is a trademark of Steinberg Media Technologies GmbH.</footer>
-</main>
-</body>
-</html>
+</main></body></html>
